@@ -21,12 +21,23 @@ function getWeather() {
                 return;
             }
 
-            if (!data.sys || !data.main || !data.weather){
+            if (!data.sys || !data.main || !data.weather) {
                 document.getElementById('weatherResult').innerHTML = "⚠️ Invalid data received from API";
                 return
             }
 
-            
+            const weatherHTML = `
+             <h2>${data.name}, ${data.sys.country}</h2>
+              <p>🌡️ Temperature: ${data.main.temp}°C</p>
+              <p>☁️ Weather: ${data.weather[0].description}</p>
+               <p>💧 Humidity: ${data.main.humidity}%</p>
+               <p>🌬️ Wind Speed: ${data.wind.speed} m/s</p>
+            `
+            document.getElementById('weatherResult').innerHTML = weatherHTML
+        })
+        .catch(error => {
+            console.log("Error:", error)
+            document.getElementById('weatherResult').innerHTML =  "⚠️ Error: " + error.message + "<br>Check console for details";
         })
 
 }
